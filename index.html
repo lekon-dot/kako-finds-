@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murphy Finds – catalogue browser</title>
+<meta name="description" content="Browse, filter and copy links from the Murphy Finds catalogue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧥%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>Murphy Finds</h1>
+    <p id="subtitle"></p>
+  </div>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Search finds…  ( / )" autocomplete="off" aria-label="Search finds">
+  </div>
+
+  <div class="filters">
+    <label>Sort
+      <select id="sort">
+        <option value="default">Sheet order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <label>Price £
+      <input id="min" type="number" min="0" step="1" inputmode="decimal" placeholder="min">
+      <span aria-hidden="true">–</span>
+      <input id="max" type="number" min="0" step="1" inputmode="decimal" placeholder="max" aria-label="Maximum price">
+    </label>
+    <label class="check"><input id="hideOos" type="checkbox"> Hide sold out</label>
+  </div>
+
+  <button id="picksBtn" class="picks-btn" type="button" aria-haspopup="dialog">
+    My picks <span id="picksCount" class="count">0</span>
+  </button>
+</header>
+
+<div class="layout">
+  <nav id="rail" class="rail" aria-label="Categories"></nav>
+
+  <main>
+    <div class="toolbar">
+      <p id="resultInfo" class="result-info" aria-live="polite"></p>
+      <div class="tool-actions">
+        <button id="addShown" type="button">Add all shown to picks</button>
+        <label class="fmt">Copy as
+          <select id="fmtMain" aria-label="Copy format"></select>
+        </label>
+        <button id="copyShown" type="button" class="primary">Copy shown links</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div id="more" class="more" hidden>
+      <button id="moreBtn" type="button"></button>
+    </div>
+
+    <div id="empty" class="empty" hidden>
+      <p><strong>Nothing matches those filters.</strong></p>
+      <p>Try a shorter search, widen the price range, or show sold-out items.</p>
+      <button id="resetBtn" type="button">Reset filters</button>
+    </div>
+  </main>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">My picks</h2>
+    <button id="closeDrawer" type="button" class="icon" aria-label="Close picks">✕</button>
+  </div>
+  <ul id="picksList" class="picks-list"></ul>
+  <p id="picksEmpty" class="picks-empty">Nothing picked yet. Use the + on any item, then copy all the links here in one go.</p>
+  <div class="drawer-foot">
+    <label class="fmt">Copy as
+      <select id="fmtDrawer" aria-label="Copy format"></select>
+    </label>
+    <div class="foot-btns">
+      <button id="copyPicks" type="button" class="primary">Copy picked links</button>
+      <button id="csvPicks" type="button">Download CSV</button>
+      <button id="clearPicks" type="button" class="quiet">Clear all</button>
+    </div>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2rem">This page needs JavaScript to browse the catalogue.</p></noscript>
+<script src="data/items.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
